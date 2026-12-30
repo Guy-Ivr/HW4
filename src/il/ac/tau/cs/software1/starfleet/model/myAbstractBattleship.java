@@ -27,4 +27,10 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship {
     protected int calculateMaintenanceCost(int baseCost, int engineCostFactor, int costPerPerson){
         return baseCost + getWeaponsAnnualMaintenanceCost() + (int)(engineCostFactor * getMaximalSpeed()) + costPerPerson * getCrewMembers().size();
     }
+
+    @Override
+    public String toString(){
+        return super.toString()
+        + "\n\tWeaponArray=" + getWeapon().toString();
+    }
 }

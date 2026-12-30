@@ -37,5 +37,30 @@ public abstract class myAbstractSpaceship implements Spaceship {
     }
 
     public abstract int getAnnualMaintenanceCost();
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Spaceship) {
+            Spaceship other = (Spaceship) obj;
+            return this.name.equals(other.getName());
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName()
+            + "\n\tName=" + getName()
+            + "\n\tCommissionYear=" + getCommissionYear()
+            + "\n\tMaximalSpeed=" + getMaximalSpeed()
+            + "\n\tFirePower=" + getFirePower()
+            + "\n\tCrewMembers=" + getCrewMembers().size()
+            + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
+    }
 }
 
